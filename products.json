@@ -1,5 +1,5 @@
 {
-  "_설명": "순금 제품별 돈수와 공임. 판매가 = 순금 살 때(VAT포함) x don + labor (100원 단위 반올림). enabled=false면 건너뜀. 원본: 순금 제품 공임표 시트",
+  "_설명": "제품별 돈수(또는 grams)와 공임. 판매가 = 해당 금속 살 때(VAT포함, 3.75g) x 돈수 + labor (100원 단위 반올림). metal: gold(기본)/silver. grams를 적으면 grams/3.75를 돈수로 씀. enabled=false면 건너뜀. 원본: 순금 제품 공임표 시트",
   "products": [
     {
       "prodNo": 198,
@@ -189,6 +189,15 @@
       "don": 10,
       "labor": 12000,
       "enabled": true
+    },
+    {
+      "prodNo": 193,
+      "name": "실버바 1kg",
+      "metal": "silver",
+      "grams": 1000,
+      "labor": 334000,
+      "enabled": true,
+      "_메모": "2026-12-04 국제표준금거래소 ISG 실버바 1000g 2,390,000원 기준 공임"
     }
   ]
 }

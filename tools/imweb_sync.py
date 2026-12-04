@@ -1,6 +1,8 @@
-"""아임웹 순금 제품 판매가를 prices.json(우리 시세표)에 맞춰 일괄 수정.
+"""아임웹 순금·은 제품 판매가를 prices.json(우리 시세표)에 맞춰 일괄 수정.
 
-판매가 = 순금 '살 때'(VAT 포함, prices.json의 순금 sell) x 돈수 + 제품별 공임, ROUND_TO 원 단위 반올림
+판매가 = 해당 금속 '살 때'(VAT 포함, 3.75g 기준) x 돈수 + 제품별 공임, ROUND_TO 원 단위 반올림
+  - products.json 항목의 metal: "gold"(기본, 순금 시세) / "silver"(은 시세)
+  - 돈수 대신 grams(그램)를 적으면 grams / 3.75 로 계산
 
 사용 (GitHub Actions에서 실행):
   python3 tools/imweb_sync.py auth <인가코드>     # 최초 1회: 토큰 발급 + 연동완료 처리
@@ -151,35 +153,55 @@ def cmd_list():
         page += 1
 
 
-def gold_sell_price():
+METAL_NAMES = {"gold": "순금", "silver": "은"}
+DON_GRAMS = 3.75
+
+
+def sell_prices():
+    """prices.json에서 금속별 '살 때'(VAT포함, 3.75g) 가격."""
     with open(PRICES_FILE, encoding="utf-8") as f:
         prices = json.load(f)
-    for it in prices["items"]:
-        if it["name"] == "순금" and it.get("sell"):
-            return int(it["sell"]), prices.get("updated")
-    raise SystemExit("prices.json에서 순금 살 때 가격을 찾지 못했습니다.")
+    out = {}
+    for metal, name in METAL_NAMES.items():
+        for it in prices["items"]:
+            if it["name"] == name and it.get("sell"):
+                out[metal] = int(it["sell"])
+    if "gold" not in out:
+        raise SystemExit("prices.json에서 순금 살 때 가격을 찾지 못했습니다.")
+    return out, prices.get("updated")
 
 
-def target_price(gold, item):
-    raw = gold * float(item["don"]) + int(item["labor"])
+def don_of(item):
+    if item.get("grams") is not None:
+        return float(item["grams"]) / DON_GRAMS
+    return float(item["don"])
+
+
+def target_price(base, item):
+    raw = base * don_of(item) + int(item["labor"])
     return int(round(raw / ROUND_TO) * ROUND_TO)
 
 
 def cmd_sync(dry_run):
-    gold, updated = gold_sell_price()
+    bases, updated = sell_prices()
     with open(PRODUCTS_FILE, encoding="utf-8") as f:
         products = [p for p in json.load(f)["products"] if p.get("enabled", True)]
-    print(f"기준 순금 살 때(VAT포함): {gold:,}원 ({updated}), 대상 {len(products)}개")
+    desc = ", ".join(f"{METAL_NAMES[m]} {v:,}원" for m, v in bases.items())
+    print(f"기준 살 때(VAT포함, 3.75g): {desc} ({updated}), 대상 {len(products)}개")
     if not products:
         return
     at = access_token()
     uc = unit_code(at)
     changed = 0
     for item in products:
-        new = target_price(gold, item)
+        metal = item.get("metal", "gold")
+        if metal not in bases:
+            print(f"[건너뜀] {item['prodNo']} {item.get('name','')}: {METAL_NAMES.get(metal, metal)} 시세 없음")
+            continue
+        new = target_price(bases[metal], item)
         cur = (http("GET", f"/products/{item['prodNo']}?unitCode={uc}", token=at).get("data") or {}).get("price")
         tag = "변경없음" if cur == new else ("미리보기" if dry_run else "수정")
-        print(f"[{tag}] {item['prodNo']} {item.get('name','')}: {cur} → {new:,} (돈수 {item['don']}, 공임 {int(item['labor']):,})")
+        print(f"[{tag}] {item['prodNo']} {item.get('name','')}: {cur} → {new:,} ({METAL_NAMES[metal]}, 돈수 {don_of(item):.4g}, 공임 {int(item['labor']):,})")
         if cur == new or dry_run:
             continue
         http("PATCH", f"/products/{item['prodNo']}/price", token=at, body={
