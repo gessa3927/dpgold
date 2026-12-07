@@ -24,6 +24,15 @@ LABELS = {
 }
 
 
+class ZeroPrice(ValueError):
+    """시세가 0이거나 비어 있음 → 저장하지 않고(직전 값 유지) 잠시 뒤 다시 읽어야 함."""
+
+
+# 숫자가 반드시 있어야 하는 칸: (키, 칸 번호)  0=살 때, 1=팔 때
+REQUIRED = [("gold24", 0), ("gold24", 1), ("gold18", 1), ("gold14", 1),
+            ("platinum", 0), ("platinum", 1), ("silver", 0), ("silver", 1)]
+
+
 def parse_cell(text):
     """'668,000 -3.29%down -22,000' → (668000, -22000). 숫자 없으면 (None, None, 원문)."""
     nums = re.findall(r"[+-]?\d[\d,]*(?:\.\d+)?", text or "")
@@ -50,13 +59,26 @@ def check_cell(text):
     pct = abs(float(m.group(2)))
     chg = abs(int(m.group(4).replace(",", "").lstrip("+-")))
     if price <= 0:
-        raise ValueError(f"가격 0: {text}")
+        raise ZeroPrice(f"가격 0: {text}")
     calc = chg / price * 100
     if abs(calc - pct) > 0.06:
         raise ValueError(f"등락률 불일치(애니메이션 중간값 의심): {text} → 계산 {calc:.2f}% vs 표시 {pct}%")
 
 
+def check_zero(raw):
+    """0·빈 값 방지: 필수 칸이 비었거나 0 이하이면 ZeroPrice."""
+    out = (raw or {}).get("out") or {}
+    for key, idx in REQUIRED:
+        cells = (out.get(key) or {}).get("cells") or []
+        if len(cells) <= idx:
+            raise ZeroPrice(f"가격 0(칸 없음): {key}[{idx}]")
+        price = parse_cell(cells[idx])[0]
+        if price is None or price <= 0:
+            raise ZeroPrice(f"가격 0: {key}[{idx}] = {cells[idx]!r}")
+
+
 def build(raw):
+    check_zero(raw)
     for key in ["gold24", "gold18", "gold14", "platinum", "silver"]:
         for c in raw["out"][key]["cells"]:
             check_cell(c)
@@ -80,6 +102,10 @@ def build(raw):
         else:
             item.update(buy=b_price + buy_adj, buyChg=b_chg)
         items.append(item)
+    for it in items:  # 조정 후에도 0 이하이면 저장하지 않음
+        for k in ("sell", "buy"):
+            if it.get(k) is not None and it[k] <= 0:
+                raise ZeroPrice(f"가격 0(조정 후): {it['name']} {k}={it[k]}")
     return {"updated": raw["ts"][:16], "items": items}
 
 
@@ -87,7 +113,14 @@ if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]
     with open(src, encoding="utf-8") as f:
         raw = json.load(f)
-    data = build(raw)
+    try:
+        data = build(raw)
+    except ZeroPrice as e:  # 파일을 건드리지 않음 → 사이트는 직전 시세 유지
+        print(f"ZERO_PRICE {e} — prices.json 저장 안 함(직전 값 유지). 2분 뒤 다시 읽을 것.", file=sys.stderr)
+        sys.exit(3)
+    except ValueError as e:
+        print(f"INVALID {e} — prices.json 저장 안 함(직전 값 유지).", file=sys.stderr)
+        sys.exit(2)
     with open(dst, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     print(json.dumps(data, ensure_ascii=False, indent=2))
