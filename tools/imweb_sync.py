@@ -207,6 +207,12 @@ def cmd_sync(dry_run):
             print(f"[건너뜀] {item['prodNo']} {item.get('name', '')}: 아임웹에 상품이 없음")
             missing += 1
             continue
+        if dry_run and os.environ.get("DUMP_OPTIONS"):
+            try:
+                od = http("GET", f"/products/{item['prodNo']}/option-details?unitCode={uc}", token=at)
+                print("OPTION-DETAILS", item['prodNo'], json.dumps(od, ensure_ascii=False)[:1500])
+            except SystemExit as e:
+                print("OPTION-DETAILS 오류", item['prodNo'], str(e)[:300])
         tag = "변경없음" if cur == new else ("미리보기" if dry_run else "수정")
         print(f"[{tag}] {item['prodNo']} {item.get('name','')}: {cur} → {new:,} ({METAL_NAMES[metal]}, 돈수 {don_of(item):.4g}, 공임 {int(item['labor']):,})")
         if cur == new or dry_run:
