@@ -193,9 +193,6 @@ def option_details(at, uc, prod_no):
     return (res.get("data") or {}).get("list") or []
 
 
-TEST_TOUCH = {273}  # 1회 점검용: 같은 값으로 옵션 PATCH가 되는지 확인 후 제거
-
-
 def sync_options(at, uc, item, new, dry_run):
     """필수 옵션(색상 등)은 옵션마다 절대가격이 따로 저장되므로 판매가와 같게 맞춘다."""
     try:
@@ -208,7 +205,7 @@ def sync_options(at, uc, item, new, dry_run):
             continue
         cur = d.get("price")
         label = "/".join(x.get("optionValue", {}).get("optionValueName", "") for x in d.get("optionDetailInfoList") or [])
-        if cur == new and item["prodNo"] not in TEST_TOUCH:
+        if cur == new:
             continue
         print(f"    옵션 {label}: {cur} → {new:,}" + (" (미리보기)" if dry_run else ""))
         if dry_run:
