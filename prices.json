@@ -1,45 +1,45 @@
 {
-  "updated": "2026-12-10 19:02",
+  "updated": "2026-12-11 10:03",
   "items": [
     {
       "name": "순금",
       "sub": "24K",
-      "sell": 707000,
-      "sellChg": 7000,
-      "buy": 615000,
-      "buyChg": 3000
+      "sell": 690000,
+      "sellChg": -17000,
+      "buy": 603000,
+      "buyChg": -12000
     },
     {
       "name": "18K",
       "sub": "",
       "sell": null,
       "sellText": "제품시세적용",
-      "buy": 451400,
-      "buyChg": 2200
+      "buy": 442500,
+      "buyChg": -8900
     },
     {
       "name": "14K",
       "sub": "",
       "sell": null,
       "sellText": "제품시세적용",
-      "buy": 350400,
-      "buyChg": 1700
+      "buy": 343500,
+      "buyChg": -6900
     },
     {
       "name": "백금",
       "sub": "",
-      "sell": 253100,
-      "sellChg": 4000,
-      "buy": 206800,
-      "buyChg": 4000
+      "sell": 243100,
+      "sellChg": -10000,
+      "buy": 197800,
+      "buyChg": -9000
     },
     {
       "name": "은",
       "sub": "",
-      "sell": 8040,
-      "sellChg": 130,
-      "buy": 7100,
-      "buyChg": 120
+      "sell": 7610,
+      "sellChg": -430,
+      "buy": 6730,
+      "buyChg": -370
     }
   ]
 }
