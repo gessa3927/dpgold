@@ -183,6 +183,40 @@ def target_price(base, item):
     raw = base * don_of(item) + int(item["labor"])
     return int(round(raw / ROUND_TO) * ROUND_TO)
 
+def option_details(at, uc, prod_no):
+    res = http("GET", f"/products/{prod_no}/option-details?unitCode={uc}&page=1&limit=100", token=at)
+    return (res.get("data") or {}).get("list") or []
+
+
+TEST_TOUCH = {273}  # 1회 점검용: 같은 값으로 옵션 PATCH가 되는지 확인 후 제거
+
+
+def sync_options(at, uc, item, new, dry_run):
+    """필수 옵션(색상 등)은 옵션마다 절대가격이 따로 저장되므로 판매가와 같게 맞춘다."""
+    try:
+        details = option_details(at, uc, item["prodNo"])
+    except ProductNotFound:
+        return 0
+    n = 0
+    for d in details:
+        if d.get("isRequire") != "Y":
+            continue
+        cur = d.get("price")
+        label = "/".join(x.get("optionValue", {}).get("optionValueName", "") for x in d.get("optionDetailInfoList") or [])
+        if cur == new and item["prodNo"] not in TEST_TOUCH:
+            continue
+        print(f"    옵션 {label}: {cur} → {new:,}" + (" (미리보기)" if dry_run else ""))
+        if dry_run:
+            continue
+        http("PATCH", f"/products/{item['prodNo']}/option-details/{d['optionDetailCode']}", token=at, body={
+            "unitCode": uc,
+            "price": new,
+        })
+        n += 1
+        time.sleep(0.4)
+    return n
+
+
 def cmd_sync(dry_run):
     bases, updated = sell_prices()
     with open(PRODUCTS_FILE, encoding="utf-8") as f:
@@ -195,6 +229,7 @@ def cmd_sync(dry_run):
     uc = unit_code(at)
     changed = 0
     missing = 0
+    opt_changed = 0
     for item in products:
         metal = item.get("metal", "gold")
         if metal not in bases:
@@ -207,14 +242,9 @@ def cmd_sync(dry_run):
             print(f"[건너뜀] {item['prodNo']} {item.get('name', '')}: 아임웹에 상품이 없음")
             missing += 1
             continue
-        if dry_run and os.environ.get("DUMP_OPTIONS"):
-            try:
-                od = http("GET", f"/products/{item['prodNo']}/option-details?unitCode={uc}&page=1&limit=100", token=at)
-                print("OPTION-DETAILS", item['prodNo'], json.dumps(od, ensure_ascii=False)[:2500])
-            except SystemExit as e:
-                print("OPTION-DETAILS 오류", item['prodNo'], str(e)[:300])
         tag = "변경없음" if cur == new else ("미리보기" if dry_run else "수정")
         print(f"[{tag}] {item['prodNo']} {item.get('name','')}: {cur} → {new:,} ({METAL_NAMES[metal]}, 돈수 {don_of(item):.4g}, 공임 {int(item['labor']):,})")
+        opt_changed += sync_options(at, uc, item, new, dry_run)
         if cur == new or dry_run:
             continue
         try:
@@ -230,7 +260,7 @@ def cmd_sync(dry_run):
             continue
         changed += 1
         time.sleep(0.6)
-    print(f"완료: {changed}개 수정, 없는 상품 {missing}개 건너뜀")
+    print(f"완료: {changed}개 수정, 옵션 {opt_changed}개 수정, 없는 상품 {missing}개 건너뜀")
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

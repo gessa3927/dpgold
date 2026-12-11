@@ -33,7 +33,7 @@ jobs:
       - name: 판매가 갱신
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
-            DUMP_OPTIONS=1 python3 tools/imweb_sync.py sync --dry-run
+            python3 tools/imweb_sync.py sync --dry-run
           else
             python3 tools/imweb_sync.py sync
           fi
