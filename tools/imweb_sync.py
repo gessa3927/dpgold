@@ -184,7 +184,12 @@ def target_price(base, item):
     return int(round(raw / ROUND_TO) * ROUND_TO)
 
 def option_details(at, uc, prod_no):
-    res = http("GET", f"/products/{prod_no}/option-details?unitCode={uc}&page=1&limit=100", token=at)
+    try:
+        res = http("GET", f"/products/{prod_no}/option-details?unitCode={uc}&page=1&limit=100", token=at)
+    except SystemExit as e:
+        if "30019" in str(e):  # 옵션 없는 상품
+            return []
+        raise
     return (res.get("data") or {}).get("list") or []
 
 
