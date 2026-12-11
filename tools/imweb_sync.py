@@ -209,8 +209,8 @@ def cmd_sync(dry_run):
             continue
         if dry_run and os.environ.get("DUMP_OPTIONS"):
             try:
-                od = http("GET", f"/products/{item['prodNo']}/option-details?unitCode={uc}", token=at)
-                print("OPTION-DETAILS", item['prodNo'], json.dumps(od, ensure_ascii=False)[:1500])
+                od = http("GET", f"/products/{item['prodNo']}/option-details?unitCode={uc}&page=1&limit=100", token=at)
+                print("OPTION-DETAILS", item['prodNo'], json.dumps(od, ensure_ascii=False)[:2500])
             except SystemExit as e:
                 print("OPTION-DETAILS 오류", item['prodNo'], str(e)[:300])
         tag = "변경없음" if cur == new else ("미리보기" if dry_run else "수정")
