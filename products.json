@@ -340,6 +340,20 @@
       "grams": 1000,
       "labor": 0,
       "enabled": true
+    },
+    {
+      "prodNo": 289,
+      "name": "카드형 복(福) 골드바 3.75g(한돈)",
+      "don": 1,
+      "labor": 30000,
+      "enabled": true
+    },
+    {
+      "prodNo": 290,
+      "name": "달마도 골드바 3.75g(한돈) 한정판",
+      "don": 1,
+      "labor": 30000,
+      "enabled": true
     }
   ]
 }
