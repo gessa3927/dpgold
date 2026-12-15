@@ -354,6 +354,55 @@
       "don": 1,
       "labor": 30000,
       "enabled": true
+    },
+    {
+      "prodNo": 292,
+      "name": "순금 무광 엥게이지 반지 3.75g(한돈)",
+      "don": 1,
+      "labor": 50000,
+      "enabled": true
+    },
+    {
+      "prodNo": 293,
+      "name": "순금 유광 엥게이지 반지 1.875g(반돈)",
+      "don": 0.5,
+      "labor": 50000,
+      "enabled": true
+    },
+    {
+      "prodNo": 294,
+      "name": "순금 유광 엥게이지 반지 3.75g(한돈)",
+      "don": 1,
+      "labor": 50000,
+      "enabled": true
+    },
+    {
+      "prodNo": 295,
+      "name": "순금 무광 평반지 3.75g(한돈)",
+      "don": 1,
+      "labor": 70000,
+      "enabled": true
+    },
+    {
+      "prodNo": 296,
+      "name": "순금 유광 평반지 3.75g(한돈)",
+      "don": 1,
+      "labor": 60000,
+      "enabled": true
+    },
+    {
+      "prodNo": 297,
+      "name": "순금 체인 반지 3.75g(한돈)",
+      "don": 1,
+      "labor": 100000,
+      "enabled": true
+    },
+    {
+      "prodNo": 298,
+      "name": "순금 다이아 컷팅 반지 3.75g(한돈)",
+      "don": 1,
+      "labor": 120000,
+      "enabled": true
     }
   ]
 }
