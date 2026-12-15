@@ -110,13 +110,6 @@
       "enabled": true
     },
     {
-      "prodNo": 212,
-      "name": "홀마크 주물금 10돈",
-      "don": 10,
-      "labor": 0,
-      "enabled": false
-    },
-    {
       "prodNo": 211,
       "name": "금괴 오브제 1g",
       "don": 0.2667,
@@ -277,6 +270,69 @@
       "labor": 90000,
       "enabled": true,
       "_메모": "2026-12-14 순금 1돈, 공임 90,000원 (사용자 지정)"
+    },
+    {
+      "prodNo": 212,
+      "name": "수제 주물금 37.5g(10돈)",
+      "don": 10,
+      "labor": 30000,
+      "enabled": true
+    },
+    {
+      "prodNo": 281,
+      "name": "수제 주물금 1.875g(반돈)",
+      "don": 0.5,
+      "labor": 20000,
+      "enabled": true
+    },
+    {
+      "prodNo": 282,
+      "name": "수제 주물금 3.75g(1돈)",
+      "don": 1,
+      "labor": 24000,
+      "enabled": true
+    },
+    {
+      "prodNo": 283,
+      "name": "수제 주물금 7.5g(2돈)",
+      "don": 2,
+      "labor": 40000,
+      "enabled": true
+    },
+    {
+      "prodNo": 284,
+      "name": "수제 주물금 11.25g(3돈)",
+      "don": 3,
+      "labor": 15000,
+      "enabled": true
+    },
+    {
+      "prodNo": 285,
+      "name": "수제 주물금 18.75g(5돈)",
+      "don": 5,
+      "labor": 25000,
+      "enabled": true
+    },
+    {
+      "prodNo": 286,
+      "name": "수제 주물금 100g",
+      "grams": 100,
+      "labor": 0,
+      "enabled": true
+    },
+    {
+      "prodNo": 287,
+      "name": "수제 주물금 500g",
+      "grams": 500,
+      "labor": 0,
+      "enabled": true
+    },
+    {
+      "prodNo": 288,
+      "name": "수제 주물금 1kg",
+      "grams": 1000,
+      "labor": 0,
+      "enabled": true
     }
   ]
 }
