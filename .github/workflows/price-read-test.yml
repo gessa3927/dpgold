@@ -1,0 +1,17 @@
+name: 시세 읽기 시험 (저장 안 함)
+
+# 시험 전용: 한국금거래소 시세를 GitHub 서버에서 읽을 수 있는지만 확인한다.
+# 손으로 실행할 때만 돌고, 파일 저장·커밋·아임웹 수정은 하지 않는다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 시세 읽기
+        run: python3 tools/read_test.py
