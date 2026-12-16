@@ -403,6 +403,13 @@
       "don": 1,
       "labor": 120000,
       "enabled": true
+    },
+    {
+      "prodNo": 299,
+      "name": "순금 세결 팔찌 3돈",
+      "don": 3,
+      "labor": 150000,
+      "enabled": true
     }
   ]
 }
