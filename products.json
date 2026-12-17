@@ -410,6 +410,27 @@
       "don": 3,
       "labor": 150000,
       "enabled": true
+    },
+    {
+      "prodNo": 300,
+      "name": "순금 로콤 커브체인 팔찌 20돈",
+      "don": 20,
+      "labor": 250000,
+      "enabled": true
+    },
+    {
+      "prodNo": 301,
+      "name": "순금 광폭 로콤 체인 팔찌 20돈",
+      "don": 20,
+      "labor": 250000,
+      "enabled": true
+    },
+    {
+      "prodNo": 302,
+      "name": "순금 무광 커브체인 팔찌 20돈",
+      "don": 20,
+      "labor": 250000,
+      "enabled": true
     }
   ]
 }
