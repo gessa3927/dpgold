@@ -3,6 +3,7 @@
 판매가 = 해당 금속 '살 때'(VAT 포함, 3.75g 기준) x 돈수 + 제품별 공임, ROUND_TO 원 단위 반올림
   - products.json 항목의 metal: "gold"(기본, 순금 시세) / "silver"(은 시세)
   - 돈수 대신 grams(그램)를 적으면 grams / 3.75 로 계산
+  - rate(선택): 시세에 곱하는 비율. 큰 중량을 경쟁사 g당 가격에 맞출 때 사용 (예: 0.987)
 
 사용 (GitHub Actions에서 실행):
   python3 tools/imweb_sync.py auth <인가코드>     # 최초 1회: 토큰 발급 + 연동완료 처리
@@ -180,7 +181,7 @@ def don_of(item):
 
 
 def target_price(base, item):
-    raw = base * don_of(item) + int(item["labor"])
+    raw = base * float(item.get("rate", 1)) * don_of(item) + int(item["labor"])
     return int(round(raw / ROUND_TO) * ROUND_TO)
 
 def option_details(at, uc, prod_no):
