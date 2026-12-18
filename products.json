@@ -431,6 +431,13 @@
       "don": 20,
       "labor": 250000,
       "enabled": true
+    },
+    {
+      "prodNo": 303,
+      "name": "순금 테니스팔찌 2돈",
+      "don": 2,
+      "labor": 500000,
+      "enabled": true
     }
   ]
 }
