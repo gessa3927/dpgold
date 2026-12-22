@@ -268,7 +268,7 @@
       "name": "순금 물고기 레이어드 반지",
       "don": 1,
       "labor": 90000,
-      "enabled": true,
+      "enabled": false,
       "_메모": "2026-12-14 순금 1돈, 공임 90,000원 (사용자 지정)"
     },
     {
@@ -276,7 +276,7 @@
       "name": "순금 물고기 이터니티 반지",
       "don": 1,
       "labor": 90000,
-      "enabled": true,
+      "enabled": false,
       "_메모": "2026-12-14 순금 1돈, 공임 90,000원 (사용자 지정)"
     },
     {
@@ -368,63 +368,63 @@
       "name": "순금 무광 엥게이지 반지 3.75g(한돈)",
       "don": 1,
       "labor": 50000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 293,
       "name": "순금 유광 엥게이지 반지 1.875g(반돈)",
       "don": 0.5,
       "labor": 50000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 294,
       "name": "순금 유광 엥게이지 반지 3.75g(한돈)",
       "don": 1,
       "labor": 50000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 295,
       "name": "순금 무광 평반지 3.75g(한돈)",
       "don": 1,
       "labor": 70000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 296,
       "name": "순금 유광 평반지 3.75g(한돈)",
       "don": 1,
       "labor": 60000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 297,
       "name": "순금 체인 반지 3.75g(한돈)",
       "don": 1,
       "labor": 100000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 298,
       "name": "순금 다이아 컷팅 반지 3.75g(한돈)",
       "don": 1,
       "labor": 120000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 299,
       "name": "순금 세결 팔찌 3돈",
       "don": 3,
       "labor": 150000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 300,
       "name": "순금 로콤 커브체인 팔찌 20돈",
       "don": 20,
       "labor": 740000,
-      "enabled": true,
+      "enabled": false,
       "_메모": "2026-12-18 순금나라 20돈 목걸이 14,751,000원(시세 700,000 기준 공임 약 75만)보다 조금 싸게"
     },
     {
@@ -432,7 +432,7 @@
       "name": "순금 광폭 로콤 체인 팔찌 20돈",
       "don": 20,
       "labor": 740000,
-      "enabled": true,
+      "enabled": false,
       "_메모": "2026-12-18 순금나라 20돈 목걸이 14,751,000원(시세 700,000 기준 공임 약 75만)보다 조금 싸게"
     },
     {
@@ -440,7 +440,7 @@
       "name": "순금 무광 커브체인 팔찌 20돈",
       "don": 20,
       "labor": 740000,
-      "enabled": true,
+      "enabled": false,
       "_메모": "2026-12-18 순금나라 20돈 목걸이 14,751,000원(시세 700,000 기준 공임 약 75만)보다 조금 싸게"
     },
     {
@@ -448,7 +448,7 @@
       "name": "순금 테니스팔찌 2돈",
       "don": 2,
       "labor": 500000,
-      "enabled": true
+      "enabled": false
     }
   ]
 }
