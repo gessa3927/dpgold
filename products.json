@@ -19,14 +19,14 @@
       "prodNo": 200,
       "name": "복(福) 골드바 11.25g(세돈)",
       "don": 3,
-      "labor": 9000,
+      "labor": 24000,
       "enabled": true
     },
     {
       "prodNo": 201,
       "name": "복(福) 골드바 18.75g(다섯돈)",
       "don": 5,
-      "labor": 16000,
+      "labor": 35000,
       "enabled": true
     },
     {
@@ -314,28 +314,28 @@
       "prodNo": 282,
       "name": "수제 주물금 3.75g(1돈)",
       "don": 1,
-      "labor": 24000,
+      "labor": 23000,
       "enabled": true
     },
     {
       "prodNo": 283,
       "name": "수제 주물금 7.5g(2돈)",
       "don": 2,
-      "labor": 40000,
+      "labor": 38000,
       "enabled": true
     },
     {
       "prodNo": 284,
       "name": "수제 주물금 11.25g(3돈)",
       "don": 3,
-      "labor": 6000,
+      "labor": 17000,
       "enabled": true
     },
     {
       "prodNo": 285,
       "name": "수제 주물금 18.75g(5돈)",
       "don": 5,
-      "labor": 12000,
+      "labor": 25000,
       "enabled": true
     },
     {
