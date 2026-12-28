@@ -299,7 +299,7 @@
       "prodNo": 212,
       "name": "수제 주물금 37.5g(10돈)",
       "don": 10,
-      "labor": 30000,
+      "labor": 7000,
       "enabled": true
     },
     {
@@ -328,14 +328,14 @@
       "prodNo": 284,
       "name": "수제 주물금 11.25g(3돈)",
       "don": 3,
-      "labor": 15000,
+      "labor": 6000,
       "enabled": true
     },
     {
       "prodNo": 285,
       "name": "수제 주물금 18.75g(5돈)",
       "don": 5,
-      "labor": 25000,
+      "labor": 12000,
       "enabled": true
     },
     {
