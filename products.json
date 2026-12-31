@@ -6,35 +6,35 @@
       "name": "복(福) 골드바 3.75g(한돈)",
       "don": 1,
       "labor": 26000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 199,
       "name": "복(福) 골드바 7.5g(두돈)",
       "don": 2,
       "labor": 43000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 200,
       "name": "복(福) 골드바 11.25g(세돈)",
       "don": 3,
       "labor": 24000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 201,
       "name": "복(福) 골드바 18.75g(다섯돈)",
       "don": 5,
       "labor": 35000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 202,
       "name": "복(福) 골드바 37.5g(열돈)",
       "don": 10,
       "labor": 22000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 203,
@@ -215,7 +215,7 @@
       "name": "사신도 골드바 3.75g(한돈)",
       "don": 1,
       "labor": 26000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 197,
@@ -229,28 +229,28 @@
       "name": "사신도 골드바 7.5g(두돈)",
       "don": 2,
       "labor": 43000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 217,
       "name": "사신도 골드바 11.25g(세돈)",
       "don": 3,
       "labor": 24000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 218,
       "name": "사신도 골드바 18.75g(다섯돈)",
       "don": 5,
       "labor": 35000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 219,
       "name": "사신도 골드바 37.5g(열돈)",
       "don": 10,
       "labor": 22000,
-      "enabled": true
+      "enabled": false
     },
     {
       "prodNo": 193,
